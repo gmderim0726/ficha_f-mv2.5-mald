@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha de Inimigo — F&amp;M</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ficha-container">
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="header-ficha">
+    <div class="logo-area">
+      <h1>FEITICEIROS<br>&amp; MALDIÇÕES</h1>
+      <p>FICHA DE INIMIGO</p>
+    </div>
+
+    <div class="info-inimigo">
+      <div class="info-row">
+        <div class="info-group nome">
+          <label>NOME DO INIMIGO</label>
+          <input type="text" id="inimigo-nome" placeholder="Ex: Ryomen Sukuna">
+        </div>
+        <div class="info-group mini">
+          <label>TIPO</label>
+          <select id="inimigo-tipo">
+            <option value="">— Selecionar —</option>
+            <option>Maldição</option>
+            <option>Mestre de Maldições</option>
+            <option>Feiticeiro</option>
+            <option>Humano</option>
+            <option>Semi-Maldição</option>
+            <option>Especial</option>
+          </select>
+        </div>
+        <div class="info-group mini">
+          <label>GRAU</label>
+          <select id="inimigo-grau">
+            <option value="">—</option>
+            <option>4º Grau</option>
+            <option>3º Grau</option>
+            <option>2º Grau</option>
+            <option>1º Grau</option>
+            <option>Semi-Especial</option>
+            <option>Especial</option>
+          </select>
+        </div>
+        <div class="info-group mini">
+            <label>ND (1-30)</label>
+            <input type="number" id="inimigo-nd" value="1" min="1" max="30">
+        </div>
+        <div class="info-group dificuldade">
+          <label>DIFICULDADE</label>
+          <select id="inimigo-dificuldade">
+            <option value="">— Selecionar —</option>
+            <option value="Lacaio — Muito Fácil">Lacaio — Muito Fácil</option>
+            <option value="Capanga — Fácil">Capanga — Fácil</option>
+            <option value="Comum — Moderado">Comum — Moderado</option>
+            <option value="Desafio — Difícil">Desafio — Difícil</option>
+            <option value="Calamidade — Extremo">Calamidade — Extremo</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="barra-salvamento">
+      <button class="btn-exportar" id="btn-exportar">📥 Exportar</button>
+      <button class="btn-importar" id="btn-importar">📤 Importar</button>
+      <button class="btn-resetar" id="btn-resetar">🗑 Resetar</button>
+      <input type="file" id="input-importar" accept=".json">
+    </div>
+  </header>
+
+  <!-- ===== CORPO DUAS COLUNAS ===== -->
+  <div class="corpo-ficha">
+
+    <!-- ========== COLUNA ESQUERDA ========== -->
+    <div class="coluna-esquerda">
+
+      <!-- Dados Vitais -->
+      <div class="secao">
+        <div class="secao-titulo">DADOS DA CRIATURA</div>
+        <div class="secao-corpo dados-criatura-corpo">
+
+          <div class="dados-vitais">
+            <div class="vital-box vida">
+              <div class="vital-label">PONTOS DE VIDA</div>
+              <div class="vital-inputs">
+                <input type="number" id="pv-atual" class="input-atual-vital" value="0">
+                <span class="sep-vital">/</span>
+                <input type="number" id="pv-max" class="input-max-vital" value="0" readonly>
+              </div>
+              <div class="vital-bonus-row">
+                <label class="vital-bonus-label">BÔNUS</label>
+                <input type="number" id="pv-bonus" class="input-bonus-vital" value="0" placeholder="0">
+              </div>
+            </div>
+            <div class="vital-box energia">
+              <div class="vital-label">PONTOS DE ENERGIA</div>
+              <div class="vital-inputs">
+                <input type="number" id="pe-atual" class="input-atual-vital" value="0">
+                <span class="sep-vital">/</span>
+                <input type="number" id="pe-max" class="input-max-vital" value="0" readonly>
+              </div>
+              <div class="vital-bonus-row">
+                <label class="vital-bonus-label">BÔNUS</label>
+                <input type="number" id="pe-bonus" class="input-bonus-vital" value="0" placeholder="0">
+              </div>
+            </div>
+            <div class="vital-box defesa">
+              <div class="vital-label">DEFESA</div>
+              <div class="vital-inputs">
+                <input type="number" id="defesa-valor" class="input-atual-vital input-defesa" value="10">
+              </div>
+            </div>
+          </div>
+
+          <div class="tam-mov">
+            <div class="tam-mov-item">
+              <label>TAMANHO</label>
+              <input type="text" id="tamanho" placeholder="Médio">
+            </div>
+            <div class="tam-mov-item">
+              <label>DESLOCAMENTO</label>
+              <input type="text" id="deslocamento" placeholder="Ex: 9">
+            </div>
+            <div class="tam-mov-item">
+              <label>DESLOCAMENTO ESPECIAL</label>
+              <input type="text" id="deslocamento-especial" placeholder="Ex: Voo 12m">
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Atributos -->
+      <div class="secao">
+        <div class="secao-titulo">ATRIBUTOS</div>
+        <div class="secao-corpo">
+          <div class="atributos-grid">
+
+            <div class="atributo-box">
+              <label>FOR</label>
+              <div class="attr-mod" id="ei-for-mod">+0</div>
+              <div class="attr-val-container">
+                <input type="number" value="10" id="ei-for-val">
+              </div>
+            </div>
+
+            <div class="atributo-box">
+              <label>DES</label>
+              <div class="attr-mod" id="ei-des-mod">+0</div>
+              <div class="attr-val-container">
+                <input type="number" value="10" id="ei-des-val">
+              </div>
+            </div>
+
+            <div class="atributo-box">
+              <label>CON</label>
+              <div class="attr-mod" id="ei-con-mod">+0</div>
+              <div class="attr-val-container">
+                <input type="number" value="10" id="ei-con-val">
+              </div>
+            </div>
+
+            <div class="atributo-box">
+              <label>INT</label>
+              <div class="attr-mod" id="ei-int-mod">+0</div>
+              <div class="attr-val-container">
+                <input type="number" value="10" id="ei-int-val">
+              </div>
+            </div>
+
+            <div class="atributo-box">
+              <label>SAB</label>
+              <div class="attr-mod" id="ei-sab-mod">+0</div>
+              <div class="attr-val-container">
+                <input type="number" value="10" id="ei-sab-val">
+              </div>
+            </div>
+
+            <div class="atributo-box">
+              <label>PRE</label>
+              <div class="attr-mod" id="ei-pre-mod">+0</div>
+              <div class="attr-val-container">
+                <input type="number" value="10" id="ei-pre-val">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Níveis de Aptidão -->
+      <div class="secao">
+        <div class="secao-titulo">NÍVEIS DE APTIDÃO</div>
+        <div class="secao-corpo">
+          <div class="aptidao-niveis">
+            <div class="apt-nivel-item">
+              <label>AURA</label>
+              <input type="number" id="apt-aura" min="0" max="10" value="0">
+            </div>
+            <div class="apt-nivel-item">
+              <label>LEITURA</label>
+              <input type="number" id="apt-leitura" min="0" max="10" value="0">
+            </div>
+            <div class="apt-nivel-item">
+              <label>BARREIRA</label>
+              <input type="number" id="apt-barreira" min="0" max="10" value="0">
+            </div>
+            <div class="apt-nivel-item">
+              <label>DOMÍNIO</label>
+              <input type="number" id="apt-dominio" min="0" max="10" value="0">
+            </div>
+            <div class="apt-nivel-item">
+              <label>REVERSA</label>
+              <input type="number" id="apt-reversa" min="0" max="10" value="0">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testes de Resistência -->
+      <div class="secao">
+        <div class="secao-titulo">TESTES DE RESISTÊNCIA</div>
+        <div class="secao-corpo">
+          <div class="resistencias-grid">
+            <div class="res-item">
+              <label>ASTÚCIA</label>
+              <input type="text" id="res-astucia" value="+0">
+            </div>
+            <div class="res-item">
+              <label>FORTITUDE</label>
+              <input type="text" id="res-fortitude" value="+0">
+            </div>
+            <div class="res-item">
+              <label>REFLEXOS</label>
+              <input type="text" id="res-reflexos" value="+0">
+            </div>
+            <div class="res-item">
+              <label>VONTADE</label>
+              <input type="text" id="res-vontade" value="+0">
+            </div>
+            <div class="res-item">
+              <label>INTEGRIDADE</label>
+              <input type="text" id="res-integridade" value="+0">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Iniciativa e Atenção -->
+      <div class="secao">
+        <div class="secao-titulo">COMBATE</div>
+        <div class="secao-corpo">
+          <div class="inic-aten">
+            <div class="inic-aten-item inic">
+              <label>INICIATIVA</label>
+              <span class="inic-aten-total" id="iniciativa">+0</span>
+              <div class="inic-aten-outros">
+                <label>OUTROS</label>
+                <input type="number" id="iniciativa-outros" value="0">
+              </div>
+            </div>
+            <div class="inic-aten-item aten">
+              <label>ATENÇÃO</label>
+              <span class="inic-aten-total" id="atencao">0</span>
+              <div class="inic-aten-outros">
+                <label>OUTROS</label>
+                <input type="number" id="atencao-outros" value="0">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perícias -->
+      <div class="secao">
+        <div class="secao-titulo">PERÍCIAS</div>
+        <div class="secao-corpo secao-corpo-pericias">
+          <table class="tabela-pericias">
+            <thead>
+              <tr>
+                <th>PERÍCIA</th>
+                <th>ATTR</th>
+                <th class="th-dom">DOM</th>
+                <th>TOTAL</th>
+                <th>PERÍCIA</th>
+                <th>ATTR</th>
+                <th class="th-dom">DOM</th>
+                <th>TOTAL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Atletismo</td><td class="attr-col">FOR</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="atl" data-attr="for"></td>
+                <td><span class="per-total" id="per-atl">+0</span></td>
+                <td>Direção</td><td class="attr-col">SAB</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="dir" data-attr="sab"></td>
+                <td><span class="per-total" id="per-dir">+0</span></td>
+              </tr>
+              <tr>
+                <td>Acrobacia</td><td class="attr-col">DES</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="acr" data-attr="des"></td>
+                <td><span class="per-total" id="per-acr">+0</span></td>
+                <td>Intuição</td><td class="attr-col">SAB</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="intu" data-attr="sab"></td>
+                <td><span class="per-total" id="per-intu">+0</span></td>
+              </tr>
+              <tr>
+                <td>Furtividade</td><td class="attr-col">DES</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="furt" data-attr="des"></td>
+                <td><span class="per-total" id="per-furt">+0</span></td>
+                <td>Medicina</td><td class="attr-col">SAB</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="med" data-attr="sab"></td>
+                <td><span class="per-total" id="per-med">+0</span></td>
+              </tr>
+              <tr>
+                <td>Feitiçaria</td><td class="attr-col">INT</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="fei" data-attr="int"></td>
+                <td><span class="per-total" id="per-fei">+0</span></td>
+                <td>Ocultismo</td><td class="attr-col">SAB</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="ocu" data-attr="sab"></td>
+                <td><span class="per-total" id="per-ocu">+0</span></td>
+              </tr>
+              <tr>
+                <td>História</td><td class="attr-col">INT</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="his" data-attr="int"></td>
+                <td><span class="per-total" id="per-his">+0</span></td>
+                <td>Percepção</td><td class="attr-col">SAB</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="pcp" data-attr="sab"></td>
+                <td><span class="per-total" id="per-pcp">+0</span></td>
+              </tr>
+              <tr>
+                <td>Tecnologia</td><td class="attr-col">INT</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="tec" data-attr="int"></td>
+                <td><span class="per-total" id="per-tec">+0</span></td>
+                <td>Enganação</td><td class="attr-col">PRE</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="eng" data-attr="pre"></td>
+                <td><span class="per-total" id="per-eng">+0</span></td>
+              </tr>
+              <tr>
+                <td>Prestidigitação</td><td class="attr-col">DES</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="prs" data-attr="des"></td>
+                <td><span class="per-total" id="per-prs">+0</span></td>
+                <td>Intimidação</td><td class="attr-col">PRE</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="inti" data-attr="pre"></td>
+                <td><span class="per-total" id="per-inti">+0</span></td>
+              </tr>
+              <tr>
+                <td>Investigação</td><td class="attr-col">INT</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="inv" data-attr="int"></td>
+                <td><span class="per-total" id="per-inv">+0</span></td>
+                <td>Persuasão</td><td class="attr-col">PRE</td>
+                <td class="td-dom"><input type="checkbox" class="per-dom" data-per="per" data-attr="pre"></td>
+                <td><span class="per-total" id="per-per">+0</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Resistências e Imunidades -->
+      <div class="secao">
+        <div class="secao-titulo">RESISTÊNCIAS E IMUNIDADES</div>
+        <div class="secao-corpo res-imun-corpo">
+          <div class="res-imun-area">
+            <label class="label-secao">RESISTÊNCIAS</label>
+            <textarea id="resistencias-texto" placeholder="Ex: RD 5 Perfurante, Resistência a Fogo..."></textarea>
+          </div>
+          <div class="res-imun-area">
+            <label class="label-secao">IMUNIDADES</label>
+            <textarea id="imunidades-texto" placeholder="Ex: Imune a Veneno, Medo..."></textarea>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- FIM COLUNA ESQUERDA -->
+
+    <!-- ========== COLUNA DIREITA ========== -->
+    <div class="coluna-direita">
+
+      <!-- Características -->
+      <div class="secao">
+        <div class="secao-titulo">CARACTERÍSTICAS</div>
+        <div class="secao-corpo">
+          <div class="cards-lista" id="lista-caracteristicas"></div>
+          <button class="btn-adicionar" id="btn-add-caracteristica">➕ Adicionar Característica</button>
+        </div>
+      </div>
+
+      <!-- Aptidões / Dotes -->
+      <div class="secao">
+        <div class="secao-titulo">APTIDÕES / DOTES</div>
+        <div class="secao-corpo">
+          <div class="cards-lista" id="lista-aptidoes"></div>
+          <button class="btn-adicionar" id="btn-add-aptidao">➕ Adicionar Aptidão / Dote</button>
+        </div>
+      </div>
+
+      <!-- Separador -->
+      <div class="linha-separadora">
+        <span>◆ AÇÕES DA CRIATURA ◆</span>
+      </div>
+
+      <!-- Ações -->
+      <div class="secao secao-flex">
+        <div class="secao-titulo">AÇÕES</div>
+        <div class="secao-corpo">
+          <div class="cards-lista" id="lista-acoes"></div>
+          <button class="btn-adicionar" id="btn-add-acao">➕ Adicionar Ação</button>
+        </div>
+      </div>
+
+    </div>
+    <!-- FIM COLUNA DIREITA -->
+
+  </div>
+  <!-- FIM CORPO -->
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
